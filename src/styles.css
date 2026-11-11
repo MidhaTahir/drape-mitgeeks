@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -53,15 +53,15 @@
 
 :root {
   --radius: 1.25rem;
-  --sky-h: 235;
-  --sky-c: 0.11;
-  --background: oklch(0.985 0.004 240);
+  --sky-h: 5;
+  --sky-c: 0.13;
+  --background: oklch(0.975 0.014 20);
   --foreground: oklch(0.2 0.015 250);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.015 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.015 250);
-  --primary: oklch(0.64 var(--sky-c) var(--sky-h));
+  --primary: oklch(0.6 var(--sky-c) var(--sky-h));
   --primary-foreground: oklch(0.99 0.005 240);
   --sky-soft: oklch(0.94 0.04 var(--sky-h));
   --secondary: oklch(0.95 0.008 240);
@@ -79,7 +79,7 @@
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.78 0.14 75);
   --warning-foreground: oklch(0.25 0.04 60);
-  --stage-planned: oklch(0.93 0.035 var(--sky-h));
+  --stage-planned: oklch(0.92 0.05 var(--sky-h));
   --stage-ready: oklch(0.9 0.07 160);
   --stage-worn: oklch(0.9 0.01 250);
   --stage-skipped: oklch(0.93 0.04 30);
@@ -96,9 +96,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.17 0.012 250);
+    --background: oklch(0.17 0.02 350);
     --foreground: oklch(0.96 0.005 240);
-    --card: oklch(0.22 0.014 250);
+    --card: oklch(0.22 0.022 350);
     --card-foreground: oklch(0.96 0.005 240);
     --popover: oklch(0.22 0.014 250);
     --popover-foreground: oklch(0.96 0.005 240);
@@ -122,10 +122,10 @@
 }
 
 /* Accent shifts with the day's weather */
-[data-weather="hot"] { --sky-h: 200; --sky-c: 0.1; }
-[data-weather="mild"] { --sky-h: 235; --sky-c: 0.11; }
-[data-weather="cold"] { --sky-h: 258; --sky-c: 0.1; }
-[data-weather="rain"] { --sky-h: 248; --sky-c: 0.07; }
+[data-weather="hot"] { --sky-h: 35; --sky-c: 0.14; }
+[data-weather="mild"] { --sky-h: 5; --sky-c: 0.13; }
+[data-weather="cold"] { --sky-h: 320; --sky-c: 0.11; }
+[data-weather="rain"] { --sky-h: 295; --sky-c: 0.08; }
 
 @layer base {
   * { border-color: var(--color-border); }
@@ -142,4 +142,9 @@
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+}
+
+@utility bg-blush {
+  background-image: radial-gradient(60rem 30rem at 110% -10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%),
+    radial-gradient(40rem 25rem at -20% 30%, color-mix(in oklab, var(--accent) 70%, transparent), transparent 60%);
 }
