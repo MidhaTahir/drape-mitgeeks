@@ -5,6 +5,7 @@ type NewPlan = Pick<Plan, "date" | "location" | "occasion" | "startId" | "notes"
 interface Store {
   ready: boolean; wardrobe: Garment[]; plans: Plan[]; location: string;
   addPlan: (p: NewPlan, styled?: boolean) => string;
+  saveSuggestions: (suggestions: Plan[]) => string[];
   advance: (id: string) => void; setStage: (id: string, s: Stage) => void; markStyled: (id: string) => void;
   swap: (id: string, slot: Slot, garmentId: string) => void;
   addGarments: (g: Garment[]) => void; updateGarment: (id: string, patch: Partial<Garment>) => void;
@@ -46,6 +47,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const patch = (id: string, fn: (p: Plan) => Plan) => setPlans((ps) => ps.map((p) => (p.id === id ? fn(p) : p)));
   const store: Store = {
     ready, wardrobe, plans, location,
+    saveSuggestions: (suggestions) => {
+      const now = Date.now();
+      const saved = suggestions.map((p, index) => ({ ...p, id: `p${now}-${index}`, createdAt: now + index }));
+      setPlans(ps => [...ps, ...saved]);
+      const first = saved[0];
+      if (first) setLocation(first.location);
+      return saved.map(p => p.id);
+    },
     addPlan: (p, styled = false) => {
       const id = `p${Date.now()}`;
       setLocation(p.location || location);

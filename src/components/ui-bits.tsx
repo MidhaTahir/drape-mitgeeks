@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { CalendarDays, Cloud, CloudRain, Plus, Shirt, Snowflake, Sun } from "lucide-react";
+import { CalendarDays, Cloud, CloudRain, Plus, Shirt, Snowflake, Sun, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { Condition, Mood, Stage } from "@/lib/data";
@@ -46,6 +46,7 @@ export function Shell({ children, mood = "mild" }: { children: ReactNode; mood?:
     <div data-weather={mood} className="min-h-screen bg-background bg-blush pb-28">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-5 pt-6">
         <Link to="/" className="font-display text-3xl font-semibold italic tracking-tight">Drape<span className="text-primary">♡</span></Link>
+        <Link to="/stylist" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><Sparkles className="size-4" /> Outfit requests</Link>
       </header>
       <main className="mx-auto max-w-3xl px-5 pt-3">{children}</main>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur">

@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - App data (plans, wardrobe additions, last location) lives in browser localStorage via `src/lib/store.tsx`; weather and outfit picks are deterministic sample logic in `src/lib/data.ts`. Why: this is a UI prototype to be ported elsewhere; the real stylist/weather live in another repo.
 - The accent colour is driven by `data-weather` on the page shell (hot/mild/cold/rain) adjusting `--sky-h`/`--sky-c` tokens. Why: one place controls the weather tint.
+- Occasion and trip requests use the browser-safe deterministic suggestion module and save batches through the existing store; this keeps the prototype wardrobe-only without introducing a second persistence or AI system.
