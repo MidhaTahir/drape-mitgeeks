@@ -8,9 +8,11 @@ import { CATEGORIES, type Category } from "@/lib/data";
 export const Route = createFileRoute("/wardrobe")({
   head: () => ({
     meta: [
-      { title: "Wardrobe — Closet" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Wardrobe — Drape" },
       { name: "description", content: "Everything you own, sorted by category." },
-      { property: "og:title", content: "Wardrobe — Closet" },
+      { property: "og:title", content: "Wardrobe — Drape" },
       { property: "og:description", content: "Everything you own, sorted by category." },
     ],
   }),

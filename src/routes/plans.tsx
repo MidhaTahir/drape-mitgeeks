@@ -7,9 +7,11 @@ import { OCCASIONS, STAGES, buildLook, isoDay, sampleWeather } from "@/lib/data"
 export const Route = createFileRoute("/plans")({
   head: () => ({
     meta: [
-      { title: "All plans — Closet" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "All plans — Drape" },
       { name: "description", content: "Every planned outfit, its status, and what's coming up." },
-      { property: "og:title", content: "All plans — Closet" },
+      { property: "og:title", content: "All plans — Drape" },
       { property: "og:description", content: "Every planned outfit, its status, and what's coming up." },
     ],
   }),

@@ -12,9 +12,11 @@ export const Route = createFileRoute("/new")({
     typeof s['date'] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s['date']) ? { date: s['date'] } : {},
   head: () => ({
     meta: [
-      { title: "Plan a day — Closet" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Plan a day — Drape" },
       { name: "description", content: "Pick a date, place and occasion and get an outfit from your own wardrobe." },
-      { property: "og:title", content: "Plan a day — Closet" },
+      { property: "og:title", content: "Plan a day — Drape" },
       { property: "og:description", content: "Pick a date, place and occasion and get an outfit from your own wardrobe." },
     ],
   }),

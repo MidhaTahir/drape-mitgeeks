@@ -9,9 +9,11 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Today's outfit — Closet" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Today's outfit — Drape" },
       { name: "description", content: "Today's weather and a full outfit from clothes you already own." },
-      { property: "og:title", content: "Today's outfit — Closet" },
+      { property: "og:title", content: "Today's outfit — Drape" },
       { property: "og:description", content: "Today's weather and a full outfit from clothes you already own." },
     ],
   }),
