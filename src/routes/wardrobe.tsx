@@ -8,19 +8,19 @@ import { CATEGORIES, type Category } from "@/lib/data";
 export const Route = createFileRoute("/wardrobe")({
   head: () => ({
     meta: [
-      { title: "Wardrobe — Drape" },
+      { title: "Wardrobe — Closet" },
       { name: "description", content: "Everything you own, sorted by category." },
-      { property: "og:title", content: "Wardrobe — Drape" },
+      { property: "og:title", content: "Wardrobe — Closet" },
       { property: "og:description", content: "Everything you own, sorted by category." },
     ],
   }),
   component: Wardrobe,
 });
 
-const FAKE_TAGS: { name: string; category: Category }[] = [
-  { name: "Light blue linen shirt", category: "Tops" },
-  { name: "Olive midi skirt", category: "Bottoms" },
-  { name: "Ivory silk hijab", category: "Scarves" },
+const FAKE_TAGS: { name: string; category: Category; warmth?: "light" | "mid" | "warm" }[] = [
+  { name: "Light blue linen shirt", category: "Tops", warmth: "light" },
+  { name: "Olive chinos", category: "Bottoms", warmth: "mid" },
+  { name: "Grey wool jumper", category: "Tops", warmth: "warm" },
   { name: "Brown leather tote", category: "Bags" },
 ];
 
@@ -42,7 +42,7 @@ function Wardrobe() {
   return (
     <Shell>
       <div className="flex items-end justify-between">
-        <h1 className="text-4xl font-semibold">Wardrobe</h1>
+        <h1 className="text-4xl font-bold">Wardrobe</h1>
         <button onClick={() => input.current?.click()} className="flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground">
           <Plus className="size-5" /> Add items
         </button>

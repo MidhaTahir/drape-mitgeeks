@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App data (plans, wardrobe additions, last location) lives in browser localStorage via `src/lib/store.tsx`; weather and outfit picks are deterministic sample logic in `src/lib/data.ts`. Why: this is a UI prototype to be ported elsewhere; the real stylist/weather live in another repo.
+- The accent colour is driven by `data-weather` on the page shell (hot/mild/cold/rain) adjusting `--sky-h`/`--sky-c` tokens. Why: one place controls the weather tint.

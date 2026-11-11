@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewRouteImport } from './routes/new'
-import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as WardrobeRouteImport } from './routes/wardrobe'
-import { Route as RequestsIdRouteImport } from './routes/requests.$id'
+import { Route as PlansIdRouteImport } from './routes/plans.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,9 +25,9 @@ const NewRoute = NewRouteImport.update({
   path: '/new',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WardrobeRoute = WardrobeRouteImport.update({
@@ -35,48 +35,47 @@ const WardrobeRoute = WardrobeRouteImport.update({
   path: '/wardrobe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RequestsIdRoute = RequestsIdRouteImport.update({
-  id: '/requests/$id',
-  path: '/requests/$id',
-  getParentRoute: () => rootRouteImport,
+const PlansIdRoute = PlansIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => PlansRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/new': typeof NewRoute
-  '/profile': typeof ProfileRoute
+  '/plans': typeof PlansRouteWithChildren
   '/wardrobe': typeof WardrobeRoute
-  '/requests/$id': typeof RequestsIdRoute
+  '/plans/$id': typeof PlansIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/new': typeof NewRoute
-  '/profile': typeof ProfileRoute
+  '/plans': typeof PlansRouteWithChildren
   '/wardrobe': typeof WardrobeRoute
-  '/requests/$id': typeof RequestsIdRoute
+  '/plans/$id': typeof PlansIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/new': typeof NewRoute
-  '/profile': typeof ProfileRoute
+  '/plans': typeof PlansRouteWithChildren
   '/wardrobe': typeof WardrobeRoute
-  '/requests/$id': typeof RequestsIdRoute
+  '/plans/$id': typeof PlansIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/new' | '/profile' | '/wardrobe' | '/requests/$id'
+  fullPaths: '/' | '/new' | '/plans' | '/wardrobe' | '/plans/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/new' | '/profile' | '/wardrobe' | '/requests/$id'
-  id: '__root__' | '/' | '/new' | '/profile' | '/wardrobe' | '/requests/$id'
+  to: '/' | '/new' | '/plans' | '/wardrobe' | '/plans/$id'
+  id: '__root__' | '/' | '/new' | '/plans' | '/wardrobe' | '/plans/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   NewRoute: typeof NewRoute
-  ProfileRoute: typeof ProfileRoute
+  PlansRoute: typeof PlansRouteWithChildren
   WardrobeRoute: typeof WardrobeRoute
-  RequestsIdRoute: typeof RequestsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -95,11 +94,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wardrobe': {
@@ -109,22 +108,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WardrobeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/requests/$id': {
-      id: '/requests/$id'
-      path: '/requests/$id'
-      fullPath: '/requests/$id'
-      preLoaderRoute: typeof RequestsIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/plans/$id': {
+      id: '/plans/$id'
+      path: '/$id'
+      fullPath: '/plans/$id'
+      preLoaderRoute: typeof PlansIdRouteImport
+      parentRoute: typeof PlansRoute
     }
   }
 }
 
+interface PlansRouteChildren {
+  PlansIdRoute: typeof PlansIdRoute
+}
+
+const PlansRouteChildren: PlansRouteChildren = {
+  PlansIdRoute: PlansIdRoute,
+}
+
+const PlansRouteWithChildren = PlansRoute._addFileChildren(PlansRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   NewRoute: NewRoute,
-  ProfileRoute: ProfileRoute,
+  PlansRoute: PlansRouteWithChildren,
   WardrobeRoute: WardrobeRoute,
-  RequestsIdRoute: RequestsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
