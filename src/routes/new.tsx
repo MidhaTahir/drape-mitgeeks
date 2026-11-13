@@ -5,8 +5,10 @@ import { toast } from "sonner";
 import { BackToPlans, Shell, Chip, WeatherIcon } from "@/components/ui-bits";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
-import { OCCASIONS, isoDay, sampleWeather, type Occasion } from "@/lib/data";
+import { OCCASIONS, isoDay, type Occasion } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useWeather } from "@/lib/weather";
+import { LocationField } from "@/components/location-field";
 
 export const Route = createFileRoute("/new")({
   validateSearch: (s: Record<string, unknown>): { date?: string } =>
@@ -30,6 +32,7 @@ function NewPlan() {
   const search = Route.useSearch();
   const { wardrobe, addPlan, ready, location: lastLoc } = useStore();
   const nav = useNavigate();
+  const sampleWeather = useWeather();
   const [date, setDate] = useState(search.date ?? isoDay(1));
   const [location, setLocation] = useState("");
   const [occasion, setOccasion] = useState<Occasion>("Everyday");
@@ -58,14 +61,12 @@ function NewPlan() {
           <label className="block"><span className="font-semibold">Date</span>
             <input type="date" required value={date} min={isoDay(0)} onChange={(e) => setDate(e.target.value)} className={field} />
           </label>
-          <label className="block"><span className="font-semibold">Location</span>
-            <input value={location} onChange={(e) => setLocation(e.target.value)} maxLength={60} placeholder="e.g. Manchester" className={field} />
-          </label>
+          <LocationField label="Location" value={location} onChange={setLocation} className={field} />
         </div>
         {wx && (
           <div className="flex items-center gap-3 rounded-2xl bg-sky-soft p-4">
             <WeatherIcon condition={wx.condition} className="size-8 text-primary" />
-            <span><b>{wx.temp}°C</b> · {wx.summary}</span>
+            <span><b>{wx.temp}°C</b> · {wx.summary}{!wx.live && " · estimate"}</span>
           </div>
         )}
         <div>

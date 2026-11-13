@@ -4,7 +4,8 @@ import { ArrowLeft, MapPin } from "lucide-react";
 import { Shell, WeatherIcon, fmtDate } from "@/components/ui-bits";
 import { OutfitStrip } from "@/components/outfit";
 import { useStore } from "@/lib/store";
-import { STAGES, buildLook, sampleWeather } from "@/lib/data";
+import { STAGES, buildLook } from "@/lib/data";
+import { useWeather } from "@/lib/weather";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/plans/$id")({
@@ -28,6 +29,7 @@ function Detail() {
   const { ready, plans, wardrobe, setStage, markStyled } = useStore();
   const plan = plans.find((x) => x.id === id);
   const [msg, setMsg] = useState(0);
+  const sampleWeather = useWeather();
 
   useEffect(() => {
     if (!plan || plan.styled) return;
@@ -82,7 +84,7 @@ function Detail() {
           <p className="mt-3 text-sm text-muted-foreground">Only pieces from your wardrobe. Tap Swap to try another one.</p>
         </div>
       )}
-      <p className="mt-6 text-xs text-muted-foreground">Weather and outfit picks are sample data for this demo.</p>
+      <p className="mt-6 text-xs text-muted-foreground">{wx.live ? "Live forecast from Open-Meteo." : "Forecast not available for this date or place — showing an estimate."}</p>
     </Shell>
   );
 }

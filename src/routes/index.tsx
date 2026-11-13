@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Shell, StageBadge, WeatherIcon, weekday } from "@/components/ui-bits";
 import { OutfitStrip } from "@/components/outfit";
 import { useStore } from "@/lib/store";
-import { buildLook, isoDay, sampleWeather } from "@/lib/data";
+import { buildLook, isoDay } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useWeather } from "@/lib/weather";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/")({
 
 function Today() {
   const { ready, plans, wardrobe, location, advance } = useStore();
+  const sampleWeather = useWeather();
   if (!ready) return <Shell><div className="h-96 animate-pulse rounded-3xl bg-muted" /></Shell>;
 
   const today = isoDay(0);
@@ -86,7 +88,7 @@ function Today() {
             : <Link key={d} to="/new" search={{ date: d }} className={cls}>{inner}</Link>;
         })}
       </div>
-      <p className="mt-6 text-xs text-muted-foreground">Weather shown is sample data for this demo.</p>
+      <p className="mt-6 text-xs text-muted-foreground">{wx.live ? "Live forecast from Open-Meteo." : "Live forecast unavailable for this place — showing an estimate."}</p>
     </Shell>
   );
 }

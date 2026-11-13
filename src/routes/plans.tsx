@@ -4,7 +4,8 @@ import { Plus, Sparkles, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, StageBadge, Chip, WeatherIcon, fmtDate } from "@/components/ui-bits";
 import { useStore } from "@/lib/store";
-import { OCCASIONS, STAGES, buildLook, isoDay, sampleWeather } from "@/lib/data";
+import { OCCASIONS, STAGES, buildLook, isoDay } from "@/lib/data";
+import { useWeather } from "@/lib/weather";
 
 export const Route = createFileRoute("/plans")({
   head: () => ({
@@ -27,6 +28,7 @@ function PlansLayout() {
 
 function Plans() {
   const { ready, plans, wardrobe, advance } = useStore();
+  const sampleWeather = useWeather();
   const [stage, setStage] = useState("All");
   const [occ, setOcc] = useState("All");
   if (!ready) return <Shell><div className="h-40" /></Shell>;

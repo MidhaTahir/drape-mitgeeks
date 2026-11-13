@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { ArrowRight, Check, Luggage, ShoppingBag, Sparkles } from 'lucide-react';
 import { BackToPlans, Shell, fmtDate } from '@/components/ui-bits';
 import { Button } from '@/components/ui/button';
-import { buildLook, isoDay, sampleWeather, type Plan } from '@/lib/data';
+import { buildLook, isoDay, type Plan } from '@/lib/data';
+import { useWeather } from '@/lib/weather';
+import { LocationField } from '@/components/location-field';
 import { suggestPlans, type StyleRequest } from '@/lib/stylist';
 import { useStore } from '@/lib/store';
 
@@ -22,6 +24,7 @@ const field = 'mt-2 w-full min-h-12 rounded-xl border border-input bg-card px-3 
 
 function Stylist() {
   const { wardrobe, location, ready, saveSuggestions } = useStore();
+  const sampleWeather = useWeather();
   const [request, setRequest] = useState<StyleRequest>({ mode: 'occasion', prompt: '', date: isoDay(1), location, days: 7, startId: null });
   const [result, setResult] = useState<{ plans: Plan[]; notices: string[] } | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
@@ -34,7 +37,7 @@ function Stylist() {
   return <Shell>
     <BackToPlans />
     <h1 className="mt-2 text-4xl font-bold">What are you dressing for?</h1>
-    <p className="mt-2 text-xs text-muted-foreground">Sample suggestions · not connected to AI yet</p>
+    <p className="mt-2 text-xs text-muted-foreground">Sample suggestions using the live forecast · not connected to AI yet</p>
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
       <Button variant="outline" onClick={() => preset(false)} className="h-auto justify-start whitespace-normal rounded-2xl p-4 text-left"><ShoppingBag /><span>Shopping with friends<br /><span className="font-normal text-muted-foreground">Tomorrow, with a touch of pink</span></span><ArrowRight className="ml-auto" /></Button>
       <Button variant="outline" onClick={() => preset(true)} className="h-auto justify-start whitespace-normal rounded-2xl p-4 text-left"><Luggage /><span>Seven days in Spain<br /><span className="font-normal text-muted-foreground">A suitcase full of outfits</span></span><ArrowRight className="ml-auto" /></Button>
@@ -47,7 +50,7 @@ function Stylist() {
       <label className="block font-semibold">Your plans<textarea required maxLength={600} rows={3} className={`${field} py-3 font-normal`} placeholder="Where are you going? Any colours, activities or pieces in mind?" value={request.prompt} onChange={e => update({ prompt: e.target.value })} /></label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="font-semibold">{request.mode === 'trip' ? 'Departure date' : 'Date'}<input type="date" required min={isoDay(0)} className={field} value={request.date} onChange={e => update({ date: e.target.value })} /></label>
-        <label className="font-semibold">{request.mode === 'trip' ? 'Destination' : 'Location'}<input required className={field} value={request.location} onChange={e => update({ location: e.target.value })} /></label>
+        <LocationField label={request.mode === 'trip' ? 'Destination' : 'Location'} className={field} value={request.location} onChange={v => update({ location: v })} />
       </div>
       {request.mode === 'trip' && <label className="block font-semibold">Days away<input type="number" required min={1} max={14} className={field} value={request.days} onChange={e => update({ days: Number(e.target.value) })} /></label>}
       <details><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-muted-foreground">Start with a favourite piece (optional)</summary><label className="block font-semibold">Pair with a piece<select className={field} value={request.startId ?? ''} onChange={e => update({ startId: e.target.value || null })}><option value="">Choose for me</option>{wardrobe.filter(g => !g.tagging).map(g => <option value={g.id} key={g.id}>{g.name}</option>)}</select></label></details>
