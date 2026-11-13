@@ -56,7 +56,7 @@ function Today() {
         <StageBadge stage={plan.stage} onAdvance={() => advance(plan.id)} />
       </div>
       <div className="mt-4"><OutfitStrip plan={plan} look={look} /></div>
-      <Link to="/plans/$id" params={{ id: plan.id }} className="mt-2 inline-flex min-h-12 items-center font-semibold text-primary">Open full plan →</Link>
+      <div className="mt-2 flex flex-wrap gap-x-6"><Link to="/plans/$id" params={{ id: plan.id }} className="inline-flex min-h-12 items-center font-semibold text-primary">Open full plan →</Link><Link to="/couple" search={{ plan: plan.id }} className="inline-flex min-h-12 items-center font-semibold text-primary">Check with partner →</Link></div>
 
       <div className="mt-5 border-y border-border py-4">
         <Button asChild className="h-12 w-full rounded-full text-base"><Link to="/stylist"><Sparkles /> Plan an occasion or trip <ArrowRight className="ml-auto" /></Link></Button>

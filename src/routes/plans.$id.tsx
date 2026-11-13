@@ -72,7 +72,7 @@ function Detail() {
         </div>
       </div>
 
-      <h2 className="mt-8 text-2xl font-bold">The outfit</h2>
+      <div className="flex items-center justify-between gap-3"><h2 className="text-2xl font-bold">The outfit</h2><Link to="/couple" search={{ plan: plan.id }} className="font-semibold text-primary">Check with partner →</Link></div>
       {!plan.styled ? (
         <div className="mt-4 flex flex-col items-center gap-4 rounded-3xl bg-card py-16 shadow-soft" aria-live="polite">
           <div className="size-12 animate-spin rounded-full border-4 border-muted border-t-primary" />

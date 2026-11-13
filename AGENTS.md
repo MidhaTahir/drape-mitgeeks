@@ -35,3 +35,4 @@ use the editor.
 - Occasion and trip requests use the browser-safe deterministic suggestion module and save batches through the existing store; this keeps the prototype wardrobe-only without introducing a second persistence or AI system.
 - Keep creation screens under the Plans navigation context and expose them through contextual actions rather than dedicated bottom tabs; this keeps navigation focused on destinations, not tasks.
 - Optional Google sign-in lives in the header (AccountButton) via Lovable Cloud auth; app data still stays in browser storage, so signing in does not sync plans.
+- Couple outfit check sends the user's planned garment names plus the partner/friend photo or description to a server function (Lovable AI Gateway); photos are never stored.

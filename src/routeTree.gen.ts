@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CoupleRouteImport } from './routes/couple'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as StylistRouteImport } from './routes/stylist'
@@ -19,6 +20,11 @@ import { Route as PlansIdRouteImport } from './routes/plans.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoupleRoute = CoupleRouteImport.update({
+  id: '/couple',
+  path: '/couple',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewRoute = NewRouteImport.update({
@@ -49,6 +55,7 @@ const PlansIdRoute = PlansIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/couple': typeof CoupleRoute
   '/new': typeof NewRoute
   '/plans': typeof PlansRouteWithChildren
   '/stylist': typeof StylistRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/couple': typeof CoupleRoute
   '/new': typeof NewRoute
   '/plans': typeof PlansRouteWithChildren
   '/stylist': typeof StylistRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/couple': typeof CoupleRoute
   '/new': typeof NewRoute
   '/plans': typeof PlansRouteWithChildren
   '/stylist': typeof StylistRoute
@@ -74,12 +83,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/new' | '/plans' | '/stylist' | '/wardrobe' | '/plans/$id'
+  fullPaths:
+    | '/'
+    | '/couple'
+    | '/new'
+    | '/plans'
+    | '/stylist'
+    | '/wardrobe'
+    | '/plans/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/new' | '/plans' | '/stylist' | '/wardrobe' | '/plans/$id'
+  to:
+    | '/'
+    | '/couple'
+    | '/new'
+    | '/plans'
+    | '/stylist'
+    | '/wardrobe'
+    | '/plans/$id'
   id:
     | '__root__'
     | '/'
+    | '/couple'
     | '/new'
     | '/plans'
     | '/stylist'
@@ -89,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CoupleRoute: typeof CoupleRoute
   NewRoute: typeof NewRoute
   PlansRoute: typeof PlansRouteWithChildren
   StylistRoute: typeof StylistRoute
@@ -102,6 +127,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/couple': {
+      id: '/couple'
+      path: '/couple'
+      fullPath: '/couple'
+      preLoaderRoute: typeof CoupleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new': {
@@ -154,6 +186,7 @@ const PlansRouteWithChildren = PlansRoute._addFileChildren(PlansRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CoupleRoute: CoupleRoute,
   NewRoute: NewRoute,
   PlansRoute: PlansRouteWithChildren,
   StylistRoute: StylistRoute,
