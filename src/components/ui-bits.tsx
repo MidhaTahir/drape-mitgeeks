@@ -1,3 +1,4 @@
+import { AccountButton } from "@/components/account-button";
 import { Link, useLocation } from "@tanstack/react-router";
 import { CalendarDays, Cloud, CloudRain, Shirt, Snowflake, Sun, ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
@@ -45,6 +46,7 @@ export function Shell({ children, mood = "mild" }: { children: ReactNode; mood?:
     <div data-weather={mood} className="min-h-screen bg-background bg-blush pb-28">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-5 pt-6">
         <Link to="/" className="font-display text-3xl font-semibold italic tracking-tight">Drape<span className="text-primary">♡</span></Link>
+        <AccountButton />
       </header>
       <main className="mx-auto max-w-3xl px-5 pt-3">{children}</main>
       <footer className="mx-auto mt-8 flex max-w-3xl justify-center px-5">

@@ -34,3 +34,4 @@ use the editor.
 - The accent colour is driven by `data-weather` on the page shell (hot/mild/cold/rain) adjusting `--sky-h`/`--sky-c` tokens. Why: one place controls the weather tint.
 - Occasion and trip requests use the browser-safe deterministic suggestion module and save batches through the existing store; this keeps the prototype wardrobe-only without introducing a second persistence or AI system.
 - Keep creation screens under the Plans navigation context and expose them through contextual actions rather than dedicated bottom tabs; this keeps navigation focused on destinations, not tasks.
+- Optional Google sign-in lives in the header (AccountButton) via Lovable Cloud auth; app data still stays in browser storage, so signing in does not sync plans.
