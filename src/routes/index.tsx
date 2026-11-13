@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Shell, StageBadge, WeatherIcon, weekday } from "@/components/ui-bits";
 import { OutfitStrip } from "@/components/outfit";
 import { useStore } from "@/lib/store";
@@ -25,7 +26,8 @@ function Today() {
   if (!ready) return <Shell><div className="h-96 animate-pulse rounded-3xl bg-muted" /></Shell>;
 
   const today = isoDay(0);
-  const plan = plans.find((p) => p.date === today)!;
+  const plan = plans.find((p) => p.date === today);
+  if (!plan) return <Shell><h1 className="text-3xl font-bold">Today's outfit</h1><Button asChild className="mt-4"><Link to="/new" search={{ date: today }}>Plan today <ArrowRight /></Link></Button></Shell>;
   const wx = sampleWeather(today, plan.location);
   const look = buildLook(plan, wardrobe, wx);
   const week = Array.from({ length: 7 }, (_, i) => isoDay(i));
@@ -54,7 +56,11 @@ function Today() {
       <div className="mt-4"><OutfitStrip plan={plan} look={look} /></div>
       <Link to="/plans/$id" params={{ id: plan.id }} className="mt-2 inline-flex min-h-12 items-center font-semibold text-primary">Open full plan →</Link>
 
-      <h2 className="mt-6 text-2xl font-bold">Next 7 days</h2>
+      <div className="mt-5 border-y border-border py-4">
+        <Button asChild className="h-12 w-full rounded-full text-base"><Link to="/stylist"><Sparkles /> Plan an occasion or trip <ArrowRight className="ml-auto" /></Link></Button>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between gap-3"><h2 className="text-2xl font-bold">Next 7 days</h2><Button asChild variant="link" className="px-0"><Link to="/plans">All plans <ArrowRight /></Link></Button></div>
       <div className="no-scrollbar -mx-5 mt-3 flex gap-3 overflow-x-auto px-5 pb-2">
         {week.map((d) => {
           const p = plans.find((x) => x.date === d);

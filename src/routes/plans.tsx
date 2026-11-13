@@ -1,5 +1,7 @@
 import { createFileRoute, Link, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Plus, Sparkles, SlidersHorizontal } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Shell, StageBadge, Chip, WeatherIcon, fmtDate } from "@/components/ui-bits";
 import { useStore } from "@/lib/store";
 import { OCCASIONS, STAGES, buildLook, isoDay, sampleWeather } from "@/lib/data";
@@ -37,18 +39,24 @@ function Plans() {
   return (
     <Shell>
       <h1 className="text-4xl font-bold">Plans</h1>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Button asChild className="h-12 rounded-full"><Link to="/stylist"><Sparkles /> Plan an occasion or trip</Link></Button>
+        <Button asChild variant="outline" className="h-12 rounded-full"><Link to="/new"><Plus /> Plan a day</Link></Button>
+      </div>
       <section className="mt-4 grid grid-cols-3 gap-3">
         <Stat label="Coming up" value={upcoming.length} />
         <Stat label="Today" value={upcoming.filter((p) => p.date === today).length} highlight />
         <Stat label="Tomorrow" value={upcoming.filter((p) => p.date === tomorrow).length} />
       </section>
-      <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5">
+      <details className="mt-6">
+        <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-muted-foreground"><SlidersHorizontal className="size-4" /> Filter plans{stage !== "All" || occ !== "All" ? " · Active" : ""}</summary>
+      <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5">
         {["All", ...STAGES].map((s) => <Chip key={s} active={stage === s} onClick={() => setStage(s)}>{s}</Chip>)}
       </div>
       <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5">
         {["All", ...OCCASIONS].map((s) => <Chip key={s} active={occ === s} onClick={() => setOcc(s)}>{s === "All" ? "Any occasion" : s}</Chip>)}
       </div>
-      <p className="mt-4 text-sm text-muted-foreground">Tap a status to change it: Planned → Ready → Worn → Skipped.</p>
+      </details>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         {list.map((p) => {
           const wx = sampleWeather(p.date, p.location);

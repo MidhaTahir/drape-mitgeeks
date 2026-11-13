@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
-import { Shell, Chip, WeatherIcon } from "@/components/ui-bits";
+import { BackToPlans, Shell, Chip, WeatherIcon } from "@/components/ui-bits";
+import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { OCCASIONS, isoDay, sampleWeather, type Occasion } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -50,6 +51,7 @@ function NewPlan() {
 
   return (
     <Shell mood={wx?.mood}>
+      <BackToPlans />
       <h1 className="text-4xl font-bold">Plan a day</h1>
       <form onSubmit={submit} className="mt-6 space-y-7">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -72,25 +74,24 @@ function NewPlan() {
             {OCCASIONS.map((o) => <Chip key={o} active={occasion === o} onClick={() => setOccasion(o)}>{o}</Chip>)}
           </div>
         </div>
-        <div>
-          <span className="font-semibold">Start from a piece <span className="font-normal text-muted-foreground">(optional)</span></span>
-          <p className="text-sm text-muted-foreground">Something you really want to wear. Tap again to clear.</p>
+        <details>
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">Start with a favourite piece (optional)</summary>
           <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
             {ready && wardrobe.filter((g) => !g.tagging).map((g) => (
-              <button type="button" key={g.id} onClick={() => setStartId(startId === g.id ? null : g.id)} aria-pressed={startId === g.id}
-                className={cn("relative overflow-hidden rounded-2xl border-2 bg-card text-left transition", startId === g.id ? "border-primary" : "border-transparent")}>
+              <Button variant="ghost" type="button" key={g.id} onClick={() => setStartId(startId === g.id ? null : g.id)} aria-pressed={startId === g.id}
+                className={cn("relative block h-auto overflow-hidden whitespace-normal rounded-2xl border-2 bg-card p-0 text-left transition", startId === g.id ? "border-primary" : "border-transparent")}>
                 <img src={g.image} alt="" loading="lazy" width={768} height={960} className="aspect-[4/5] w-full object-cover" />
                 <span className="block p-2 text-xs leading-tight">{g.name}</span>
                 {startId === g.id && <span className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-primary text-primary-foreground"><Check className="size-4" /></span>}
-              </button>
+              </Button>
             ))}
           </div>
-        </div>
+        </details>
         <label className="block"><span className="font-semibold">Notes</span>
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} rows={3} placeholder="e.g. walking a lot, meeting friends after" className={cn(field, "py-3")} />
         </label>
         {err && <p role="alert" className="font-medium text-destructive">{err}</p>}
-        <button type="submit" className="min-h-14 w-full rounded-full bg-primary text-lg font-semibold text-primary-foreground shadow-soft">Build my outfit</button>
+        <Button type="submit" className="min-h-14 w-full rounded-full text-lg font-semibold shadow-soft">Build my outfit</Button>
       </form>
     </Shell>
   );

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { ArrowRight, Check, Luggage, ShoppingBag, Sparkles } from 'lucide-react';
-import { Shell, fmtDate } from '@/components/ui-bits';
+import { BackToPlans, Shell, fmtDate } from '@/components/ui-bits';
 import { Button } from '@/components/ui/button';
 import { buildLook, isoDay, sampleWeather, type Plan } from '@/lib/data';
 import { suggestPlans, type StyleRequest } from '@/lib/stylist';
@@ -32,7 +32,7 @@ function Stylist() {
   const packing = result ? [...new Map(result.plans.flatMap(p => buildLook(p, wardrobe, sampleWeather(p.date, p.location))).map(p => [p.garment.id, p.garment])).values()] : [];
 
   return <Shell>
-    <div className="flex items-center gap-2 text-primary"><Sparkles className="size-5" /><span className="text-sm font-semibold">Your wardrobe, your plans</span></div>
+    <BackToPlans />
     <h1 className="mt-2 text-4xl font-bold">What are you dressing for?</h1>
     <p className="mt-2 text-xs text-muted-foreground">Sample suggestions · not connected to AI yet</p>
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -50,7 +50,7 @@ function Stylist() {
         <label className="font-semibold">{request.mode === 'trip' ? 'Destination' : 'Location'}<input required className={field} value={request.location} onChange={e => update({ location: e.target.value })} /></label>
       </div>
       {request.mode === 'trip' && <label className="block font-semibold">Days away<input type="number" required min={1} max={14} className={field} value={request.days} onChange={e => update({ days: Number(e.target.value) })} /></label>}
-      <label className="block font-semibold">Pair with a piece<select className={field} value={request.startId ?? ''} onChange={e => update({ startId: e.target.value || null })}><option value="">Choose for me</option>{wardrobe.filter(g => !g.tagging).map(g => <option value={g.id} key={g.id}>{g.name}</option>)}</select></label>
+      <details><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-muted-foreground">Start with a favourite piece (optional)</summary><label className="block font-semibold">Pair with a piece<select className={field} value={request.startId ?? ''} onChange={e => update({ startId: e.target.value || null })}><option value="">Choose for me</option>{wardrobe.filter(g => !g.tagging).map(g => <option value={g.id} key={g.id}>{g.name}</option>)}</select></label></details>
       <Button disabled={!ready || !wardrobe.some(g => !g.tagging)} className="h-12 w-full rounded-full text-base" type="submit"><Sparkles />{request.mode === 'trip' ? 'Suggest my trip outfits' : 'Suggest an outfit'}</Button>
     </form>
     {result && <section className="mt-8" aria-live="polite">
@@ -67,6 +67,7 @@ function Stylist() {
       })}</div>
       {request.mode === 'trip' && <div className="mt-6"><h2 className="text-2xl font-bold">Pack these {packing.length} pieces</h2><div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">{packing.map(g => <div key={g.id}><img src={g.image} alt="" className="aspect-[4/5] w-full rounded-xl object-cover" /><p className="mt-1 text-xs">{g.name}</p></div>)}</div></div>}
       <Button disabled={saved.length > 0} onClick={() => setSaved(saveSuggestions(result.plans))} className="mt-6 h-12 w-full rounded-full">{saved.length ? <Check /> : <PlusIcon />}{saved.length ? 'Saved to your plans' : request.mode === 'trip' ? 'Save all trip outfits' : 'Save outfit'}</Button>
+      {saved.length > 0 && <Button asChild variant="outline" className="mt-3 h-12 w-full rounded-full"><Link to="/plans">View my plans <ArrowRight /></Link></Button>}
     </section>}
   </Shell>;
 }
