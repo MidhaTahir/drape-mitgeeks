@@ -47,6 +47,9 @@ export function Shell({ children, mood = "mild" }: { children: ReactNode; mood?:
         <Link to="/" className="font-display text-3xl font-semibold italic tracking-tight">Drape<span className="text-primary">♡</span></Link>
       </header>
       <main className="mx-auto max-w-3xl px-5 pt-3">{children}</main>
+      <footer className="mx-auto mt-8 flex max-w-3xl justify-center px-5">
+        <a href="https://www.instagram.com/mitgeeks/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs text-muted-foreground transition-colors hover:text-primary">Made by mitgeeks</a>
+      </footer>
       <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <div className="mx-auto grid max-w-3xl grid-cols-3">
           {nav.map(({ to, label, icon: Icon }) => {
