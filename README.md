@@ -1,26 +1,44 @@
 # Drape
 
-Implement exactly the screenshot and nothing else
+[![Tests](https://github.com/MidhaTahir/drape-mitgeeks/actions/workflows/test.yml/badge.svg)](https://github.com/MidhaTahir/drape-mitgeeks/actions/workflows/test.yml)
 
-This project was built with [Lovable](https://lovable.dev).
+A modest outfit planner. Drape looks at today's weather where you are and plans an outfit from your own wardrobe,
+then helps you plan a week, a trip or an occasion, and check a look with your partner or a friend.
 
-**Live app**: https://drape-mitgeeks.lovable.app
+**Live app:** https://drape-mitgeeks.lovable.app
 
-## Build with Lovable
+## Features
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/70c6e038-81c1-44d2-99fe-c7528b9b8a72).
+- **Today:** a weather-aware outfit from your wardrobe, with each piece explained ("Keeps you warm at 9°C") and
+  swappable.
+- **Plans:** a seven-day view; occasion requests ("dinner on Friday") and trip planning for up to 14 days, using only
+  pieces you own and saying so when something is missing.
+- **Wardrobe:** your pieces by category, with style rules applied to every suggestion.
+- **Check with partner:** an AI outfit check for a partner or friend.
+- **Weather:** live forecast from Open-Meteo for your current location or a place you type.
+- Optional Google sign-in.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## How it works
 
-## Development
+- TanStack Start (React, TypeScript) with Tailwind; Supabase for optional Google sign-in.
+- Outfit and trip planning are plain TypeScript rules (`src/lib/stylist.ts`, `src/lib/data.ts`), so they are unit
+  tested and work without an AI call.
+- The partner check calls a language model through Lovable's AI gateway on the server (`src/lib/couple.functions.ts`);
+  the gateway key never reaches the browser.
+- Weather comes from the Open-Meteo geocoding and forecast APIs (`src/lib/weather.ts`), with the last location kept
+  in the browser.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## How it was built
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+Built with [Lovable](https://lovable.dev), an AI app builder: I set the product, the planning rules and the design
+direction in prompts, and Lovable wrote the code, which syncs to this repository.
+
+## Run it
+
 ```
+bun install        # or npm install
+bun run dev
+bun run test       # Vitest: planning rules, wardrobe data, weather and routing
+```
+
+Tests run on every push and pull request with GitHub Actions.
